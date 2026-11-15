@@ -134,13 +134,13 @@ export default function TopBar() {
           {isLogin ? (
             <Pressable
               hitSlop={tabHitSlop}
-              onPress={() => Alert.alert("안내", "업데이트 예정입니다.")}
+              onPress={() => router.push("/list7")}
               style={tabButtonStyle}
             >
               <View style={{ height: TAB_ICON_BOX_HEIGHT, justifyContent: "center" }}>
                 <Ionicons name="megaphone" size={TAB_ICON_SIZE} color="white" />
               </View>
-              <Text style={tabLabelStyle}>광고프로</Text>
+              <Text style={tabLabelStyle}>인력대행</Text>
             </Pressable>
           ) : (
             <Pressable

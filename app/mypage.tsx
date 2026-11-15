@@ -195,25 +195,15 @@ const fetchList = useCallback(
     router.push({ pathname: "/write", params: { id: String(post.id) } });
   };
 
-  const openRecreate = (post: Post) => {
-    if (!isOwner) return;
-    setRecreateTarget(post);
-    setRecreateAuthor(me || "");
-  };
-
-  const submitRecreate = async () => {
-    if (!recreateTarget) return;
-    const author = recreateAuthor.trim();
-    if (!author) {
-      Alert.alert("알림", "새 작성자 닉네임을 입력해 주세요.");
-      return;
-    }
-    const postId = recreateTarget.id;
+  const runRecreate = async (postId: number, author: string) => {
     setRepostingId(postId);
     setRecreateTarget(null);
     try {
       await Posts.recreate(postId, author);
-      Alert.alert("완료", `작성자 '${author}'(으)로 재등록되었습니다.`);
+      Alert.alert(
+        "완료",
+        isOwner ? `작성자 '${author}'(으)로 재등록되었습니다.` : "재등록되었습니다.",
+      );
       setCursor(undefined);
       await fetchList(true);
     } catch (e: any) {
@@ -226,6 +216,30 @@ const fetchList = useCallback(
     } finally {
       setRepostingId(null);
     }
+  };
+
+  const openRecreate = (post: Post) => {
+    if (isOwner) {
+      setRecreateTarget(post);
+      setRecreateAuthor(me || "");
+      return;
+    }
+    const author = post.author?.username?.trim() || me || "";
+    if (!author) return;
+    Alert.alert("재등록", "동일한 글을 복사해서 새 글로 등록할까요?", [
+      { text: "취소", style: "cancel" },
+      { text: "재등록", onPress: () => void runRecreate(post.id, author) },
+    ]);
+  };
+
+  const submitRecreate = async () => {
+    if (!recreateTarget) return;
+    const author = recreateAuthor.trim();
+    if (!author) {
+      Alert.alert("알림", "새 작성자 닉네임을 입력해 주세요.");
+      return;
+    }
+    await runRecreate(recreateTarget.id, author);
   };
 
   const renderItem = ({ item }: { item: Post }) => (
@@ -241,35 +255,33 @@ const fetchList = useCallback(
           position: "relative",
         }}
       >
-        {isOwner && (
-          <TouchableOpacity
-            onPress={() => openRecreate(item)}
-            disabled={repostingId === item.id}
-            style={{
-              position: "absolute",
-              top: 10,
-              right: 10,
-              zIndex: 2,
-              borderWidth: 1,
-              borderColor: colors.primary,
-              backgroundColor: "#EEF4FF",
-              borderRadius: 8,
-              paddingHorizontal: 10,
-              paddingVertical: 5,
-              opacity: repostingId === item.id ? 0.5 : 1,
-            }}
-          >
-            <Text style={{ fontSize: 12, fontWeight: "800", color: colors.primary }}>
-              {repostingId === item.id ? "재등록 중..." : "재등록"}
-            </Text>
-          </TouchableOpacity>
-        )}
+        <TouchableOpacity
+          onPress={() => openRecreate(item)}
+          disabled={repostingId === item.id}
+          style={{
+            position: "absolute",
+            top: 10,
+            right: 10,
+            zIndex: 2,
+            borderWidth: 1,
+            borderColor: colors.primary,
+            backgroundColor: "#EEF4FF",
+            borderRadius: 8,
+            paddingHorizontal: 10,
+            paddingVertical: 5,
+            opacity: repostingId === item.id ? 0.5 : 1,
+          }}
+        >
+          <Text style={{ fontSize: 12, fontWeight: "800", color: colors.primary }}>
+            {repostingId === item.id ? "재등록 중..." : "재등록"}
+          </Text>
+        </TouchableOpacity>
         <Text
           style={{
             fontSize: 16,
             fontWeight: "bold",
             color: colors.text,
-            paddingRight: isOwner ? 72 : 0,
+            paddingRight: 72,
           }}
         >
           {item.title}

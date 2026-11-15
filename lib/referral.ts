@@ -17,18 +17,19 @@ export function buildPlayStoreInstallUrl(referralCode: string | null | undefined
 export function buildReferralMessage(referralCode: string | null | undefined) {
   const code = String(referralCode ?? "").trim() || "52330";
   const installUrl = buildPlayStoreInstallUrl(code);
-  return `분양프로 설치 링크
-${installUrl}
-
-내 추천인코드: ${code}
-
-안녕하세요! (__) (^.^)
+  return `안녕하세요! (__) (^.^)
 
 <분양프로>는 분양상담사 구인구직에 최적화된 어플입니다.
 
 무료로 구인등록 하시고, 다양한 포인트 혜택도 누려보세요!
 
 지금 '플레이스토어'에서 <분양프로>를 다운 받아보세요^^
+
+
+분양프로 설치 링크
+${installUrl}
+
+내 추천인코드: ${code}
 `;
 }
 

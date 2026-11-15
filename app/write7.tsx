@@ -194,7 +194,7 @@ export default function InquiryWrite7() {
           <TextInput
             value={title}
             onChangeText={setTitle}
-            placeholder="제목을 입력해주세요."
+            placeholder="귀사의 성공분양을 위해 소통하고 싶습니다."
             placeholderTextColor={colors.subText}
             style={{
               borderWidth: 1,
@@ -255,7 +255,7 @@ export default function InquiryWrite7() {
           </View>
 
           <TextInput
-            placeholder="현장 내용과 원할한 소통을 위해 연락처를 남겨주세요."
+            placeholder="원할한 소통을 위해 현장명과 연락처를 남겨주세요"
             placeholderTextColor={colors.subText}
             value={content}
             onChangeText={setContent}
@@ -281,9 +281,12 @@ export default function InquiryWrite7() {
               color: "#000",
               fontSize: 16,
               fontWeight: "700",
+              lineHeight: 24,
             }}
           >
-            자료전송 : daewon469@naver.com 
+            (주)대원파트너스{"\n"}
+            자료전송 : daewon469@naver.com{"\n"}
+            유선문의 : 031-664-1119
           </Text>
 
           <View style={{ marginTop: 13 }}>
