@@ -134,7 +134,7 @@ export default function TopBar() {
           {isLogin ? (
             <Pressable
               hitSlop={tabHitSlop}
-              onPress={() => router.push("/list7")}
+              onPress={() => router.push("/write7")}
               style={tabButtonStyle}
             >
               <View style={{ height: TAB_ICON_BOX_HEIGHT, justifyContent: "center" }}>

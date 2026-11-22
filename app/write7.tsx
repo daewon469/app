@@ -186,6 +186,10 @@ export default function InquiryWrite7() {
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode={Platform.OS === "ios" ? "interactive" : "on-drag"}
         >
+          <Text style={{ color: "#000", fontSize: 14, fontWeight: "700", marginBottom: 12 }}>
+            ※ 해당 문의는 비공개로 검토됩니다.
+          </Text>
+
           {/* 제목 라벨 & 안내문구 */}
           <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 8 }}>
             <Text style={{ color: colors.text, fontSize: 16, marginRight: 10 }}>제목</Text>
