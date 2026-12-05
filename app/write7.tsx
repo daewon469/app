@@ -73,7 +73,7 @@ export default function InquiryWrite7() {
     card: "#FFFFFF",
     text: "#000000",
     border: "#DDDDDD",
-    subText: "#666666",
+    subText: "#B0B0B0",
     primary: "#4A6CF7",
   };
 
@@ -186,7 +186,7 @@ export default function InquiryWrite7() {
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode={Platform.OS === "ios" ? "interactive" : "on-drag"}
         >
-          <Text style={{ color: "#000", fontSize: 14, fontWeight: "700", marginBottom: 12 }}>
+          <Text style={{ color: "#000", fontSize: 17, fontWeight: "700", marginBottom: 12 }}>
             ※ 해당 문의는 비공개로 검토됩니다.
           </Text>
 
@@ -259,12 +259,12 @@ export default function InquiryWrite7() {
           </View>
 
           <TextInput
-            placeholder="원할한 소통을 위해 현장명과 연락처를 남겨주세요"
+            placeholder={"원할한 소통을 위해 ~\n현장명과 연락처를 남겨주세요 ^^\n예) 010-1234-5678"}
             placeholderTextColor={colors.subText}
             value={content}
             onChangeText={setContent}
             multiline
-            style={[inputStyle, { minHeight: 220, textAlignVertical: "top", fontSize: 15 }, inputFontWeightStyle(content)]}
+            style={[inputStyle, { minHeight: 220, textAlignVertical: "top", fontSize: 16 }, inputFontWeightStyle(content)]}
           />
 
           <View style={{ marginTop: 18 }}>
@@ -275,7 +275,7 @@ export default function InquiryWrite7() {
               placeholder="예) 010-1234-5678"
               placeholderTextColor={colors.subText}
               keyboardType="phone-pad"
-              style={[inputStyle, { fontSize: 15 }, inputFontWeightStyle(agencyCall)]}
+              style={[inputStyle, { fontSize: 16 }, inputFontWeightStyle(agencyCall)]}
             />
           </View>
 
