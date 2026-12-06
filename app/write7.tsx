@@ -186,10 +186,6 @@ export default function InquiryWrite7() {
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode={Platform.OS === "ios" ? "interactive" : "on-drag"}
         >
-          <Text style={{ color: "#000", fontSize: 17, fontWeight: "700", marginBottom: 12 }}>
-            ※ 해당 문의는 비공개로 검토됩니다.
-          </Text>
-
           {/* 제목 라벨 & 안내문구 */}
           <View style={{ flexDirection: "row", alignItems: "center", marginBottom: 8 }}>
             <Text style={{ color: colors.text, fontSize: 16, marginRight: 10 }}>제목</Text>
@@ -293,7 +289,11 @@ export default function InquiryWrite7() {
             유선문의 : 031-664-1119
           </Text>
 
-          <View style={{ marginTop: 13 }}>
+          <Text style={{ color: "#000", fontSize: 17, fontWeight: "700", marginTop: 16, marginBottom: 10 }}>
+            ※ 해당 문의는 비공개로 검토됩니다.
+          </Text>
+
+          <View style={{ marginTop: 0 }}>
             <TouchableOpacity
               onPress={handleSubmit}
               disabled={loading}

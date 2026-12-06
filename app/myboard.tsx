@@ -356,7 +356,11 @@ export default function MyPagePreview() {
             <Animated.ScrollView
                 ref={scrollRef}
                 style={{ flex: 1, backgroundColor: colors.background }}
-                contentContainerStyle={{ padding: 16, paddingTop: 10 }}
+                contentContainerStyle={{
+                    padding: 16,
+                    paddingTop: 10,
+                    paddingBottom: BOTTOM_BAR_HEIGHT + insets.bottom + 16,
+                }}
                 showsVerticalScrollIndicator={false}
                 onContentSizeChange={(_, h) => setContentHeight(h)}
                 onLayout={(e) => setLayoutHeight(e.nativeEvent.layout.height)}

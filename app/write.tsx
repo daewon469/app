@@ -123,7 +123,7 @@ const formatAmountInput = (value: string) => {
 };
 
 // 이미지 미선택 시 기본 이미지
-const DEFAULT_IMAGE = require("../assets/images/default0725.png");
+const DEFAULT_IMAGE = require("../assets/images/default469.png");
 /** 웹용 1:1 원본을 앱 폼에 그대로 풀폭 넣지 않도록 미리보기 최대 한 변 */
 const INTRO_IMAGE_MAX = Math.min(220, Math.round(Dimensions.get("window").width * 0.55));
 
