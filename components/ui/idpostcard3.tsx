@@ -5,6 +5,7 @@ import {
   Alert,
   Dimensions,
   Image,
+  Keyboard,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -15,6 +16,7 @@ import {
   View,
 } from "react-native";
 import { Card } from "react-native-paper";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { Comment, Post } from "../../lib/api";
 import { Comments, Posts } from "../../lib/api";
 import CommentItem, { CommentNode } from "./comment";
@@ -30,7 +32,23 @@ const screenWidth = Dimensions.get("window").width;
 export default function SimplePostDetail({ post }: Props) {
   const { fromPush } = useLocalSearchParams();
   const isFromPush = fromPush === "1";
+  const insets = useSafeAreaInsets();
+  const [keyboardHeight, setKeyboardHeight] = useState(0);
+  const bottomGap = keyboardHeight > 0 ? 0 : insets.bottom;
   const scrollRef = useRef<ScrollView>(null);
+
+  useEffect(() => {
+    const showEvent = Platform.OS === "ios" ? "keyboardWillShow" : "keyboardDidShow";
+    const hideEvent = Platform.OS === "ios" ? "keyboardWillHide" : "keyboardDidHide";
+    const showSub = Keyboard.addListener(showEvent, (e) => {
+      setKeyboardHeight(e.endCoordinates?.height ?? 0);
+    });
+    const hideSub = Keyboard.addListener(hideEvent, () => setKeyboardHeight(0));
+    return () => {
+      showSub.remove();
+      hideSub.remove();
+    };
+  }, []);
   const handleFocus = () => {
     setTimeout(() => {
       scrollRef.current?.scrollToEnd({ animated: true });
@@ -217,7 +235,7 @@ export default function SimplePostDetail({ post }: Props) {
         <ScrollView
           ref={scrollRef}
           style={{ flex: 1, backgroundColor: colors.background }}
-          contentContainerStyle={{ padding: 16, paddingBottom: 120 }}
+          contentContainerStyle={{ padding: 16, paddingBottom: 120 + bottomGap }}
         >
           {/* 제목 카드 */}
           <Card
@@ -350,6 +368,7 @@ export default function SimplePostDetail({ post }: Props) {
             left: 0,
             right: 0,
             padding: 10,
+            paddingBottom: 10 + bottomGap,
             borderTopWidth: 1,
             borderColor: colors.border,
             // 나머지 배경은 베이지
